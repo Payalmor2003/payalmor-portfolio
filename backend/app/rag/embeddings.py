@@ -88,8 +88,23 @@ class TfidfBackend(EmbeddingBackend):
         return self._dim
 
 
-def load_embedding_backend() -> EmbeddingBackend:
-    """Try sentence-transformers first; fall back to TF-IDF on any import/load error."""
+def load_embedding_backend(mode: str = "auto") -> EmbeddingBackend:
+    """Select the embedding backend.
+
+    mode="tfidf" forces TF-IDF without ever importing torch/sentence-transformers
+    (use on low-memory hosts, e.g. Render's free 512MB tier, where loading torch
+    plus the model can exceed available RAM).
+    mode="sentence-transformers" forces the real embedding model and raises if
+    unavailable. mode="auto" (default) prefers sentence-transformers and falls
+    back to TF-IDF on any import/load error.
+    """
+    if mode == "tfidf":
+        logger.info("Using TF-IDF embedding backend (forced via EMBEDDING_BACKEND=tfidf)")
+        return TfidfBackend()
+    if mode == "sentence-transformers":
+        backend = SentenceTransformerBackend()
+        logger.info("Using sentence-transformers embedding backend (%s)", SENTENCE_TRANSFORMER_MODEL)
+        return backend
     try:
         backend = SentenceTransformerBackend()
         logger.info("Using sentence-transformers embedding backend (%s)", SENTENCE_TRANSFORMER_MODEL)

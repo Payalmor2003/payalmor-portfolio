@@ -27,6 +27,7 @@ async def lifespan(app: FastAPI):
     app.state.rag_index = build_or_load_index(
         chunk_size=settings.rag_chunk_size,
         overlap=settings.rag_chunk_overlap,
+        embedding_backend_mode=settings.embedding_backend,
     )
     logger.info(
         "RAG index ready: %d chunks (embedding backend: %s)",

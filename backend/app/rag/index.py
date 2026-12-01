@@ -26,16 +26,18 @@ META_FILE = "meta.pkl"
 MANIFEST_FILE = "manifest.json"
 
 
-def _knowledge_base_fingerprint(kb_dir: Path, chunk_size: int, overlap: int) -> str:
-    """Hash of all knowledge-base file contents + chunking config.
+def _knowledge_base_fingerprint(kb_dir: Path, chunk_size: int, overlap: int, embedding_backend_mode: str) -> str:
+    """Hash of all knowledge-base file contents + chunking/embedding config.
 
-    Used to detect when the on-disk FAISS index is stale and must be rebuilt.
+    Used to detect when the on-disk FAISS index is stale and must be rebuilt
+    (also invalidates the cache if the embedding backend mode changes, since
+    that changes the vector space/dimension).
     """
     hasher = hashlib.sha256()
     for path in sorted(kb_dir.glob("*.json")):
         hasher.update(path.name.encode("utf-8"))
         hasher.update(path.read_bytes())
-    hasher.update(f"chunk_size={chunk_size};overlap={overlap}".encode("utf-8"))
+    hasher.update(f"chunk_size={chunk_size};overlap={overlap};embedding_backend={embedding_backend_mode}".encode("utf-8"))
     return hasher.hexdigest()
 
 
@@ -54,12 +56,12 @@ class RagIndex:
 
 
 def _build_fresh_index(
-    kb_dir: Path, chunk_size: int, overlap: int, fingerprint: str
+    kb_dir: Path, chunk_size: int, overlap: int, fingerprint: str, embedding_backend_mode: str
 ) -> RagIndex:
     chunks = build_chunks(kb_dir=kb_dir, chunk_size=chunk_size, overlap=overlap)
     texts = [chunk.text for chunk in chunks]
 
-    backend = load_embedding_backend()
+    backend = load_embedding_backend(embedding_backend_mode)
     backend.fit(texts)
     embeddings = backend.encode(texts)
 
@@ -118,16 +120,17 @@ def build_or_load_index(
     index_dir: Path = FAISS_INDEX_DIR,
     chunk_size: int = 400,
     overlap: int = 50,
+    embedding_backend_mode: str = "auto",
 ) -> RagIndex:
     """Build the FAISS index once and persist it; reuse the cache when the
     knowledge base and config are unchanged (simple content-hash check)."""
-    fingerprint = _knowledge_base_fingerprint(kb_dir, chunk_size, overlap)
+    fingerprint = _knowledge_base_fingerprint(kb_dir, chunk_size, overlap, embedding_backend_mode)
 
     cached = _load_cached(index_dir, fingerprint)
     if cached is not None:
         logger.info("Loaded cached FAISS index (%d chunks).", cached.chunk_count)
         return cached
 
-    rag_index = _build_fresh_index(kb_dir, chunk_size, overlap, fingerprint)
+    rag_index = _build_fresh_index(kb_dir, chunk_size, overlap, fingerprint, embedding_backend_mode)
     _persist(rag_index, index_dir)
     return rag_index

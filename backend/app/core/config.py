@@ -36,6 +36,12 @@ class Settings(BaseSettings):
     openai_base_url: str | None = None
     openai_model: str = "gpt-4o-mini"
 
+    # Embedding backend: "auto" (prefer sentence-transformers, fall back to
+    # TF-IDF), "tfidf" (force TF-IDF, skips importing torch entirely - use on
+    # low-memory hosts like Render's free tier), or "sentence-transformers"
+    # (force, error if unavailable).
+    embedding_backend: Literal["auto", "tfidf", "sentence-transformers"] = "auto"
+
     # CORS
     frontend_origin: str = "http://localhost:5173"
 
