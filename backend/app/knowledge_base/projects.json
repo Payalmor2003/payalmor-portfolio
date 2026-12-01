@@ -1,0 +1,30 @@
+{
+  "category": "projects",
+  "items": [
+    {
+      "id": "image_classification_pipeline",
+      "title": "AI-Powered Image Classification Pipeline",
+      "content": "Technologies: Python, Azure AI Foundry GPT, REST APIs, SQL Server. An end-to-end queue-driven image classification pipeline to identify odometer and document images. Features five-image API batching with automatic single-image fallback, failure isolation, SQL Server table-valued parameters, bulk database updates for batches up to 500 queued images, timeout retries, rate-limit handling, operational logging, and daily JSONL result logs with retention. GitHub: https://github.com/Payalmor2003/DocumentClassifier."
+    },
+    {
+      "id": "network_intrusion_detection",
+      "title": "AI-Powered Network Intrusion Detection & Threat Intelligence System",
+      "content": "Technologies: Python, Scikit-learn, XGBoost, Pandas, FastAPI, React, SHAP. An ML-powered network intrusion detection system using the CICIDS2017 dataset with verified metrics: 2.83M+ network flow records, 15 attack categories, and 78 network traffic features. Includes data quality assessment, feature integrity validation, statistical analysis, Random Forest and XGBoost classification, Isolation Forest anomaly detection, imbalanced class handling, SHAP explainability, performance evaluation, and a FastAPI and React threat intelligence dashboard (a demonstration dashboard, not connected to live network traffic)."
+    },
+    {
+      "id": "ask_the_book",
+      "title": "Ask The Book - RAG Textbook Q&A System",
+      "content": "Technologies: Python, FastAPI, FAISS, fastembed, Groq (Llama 3.3), BM25. Built from scratch without LangChain or LlamaIndex: custom text chunking, embedding generation, vector indexing, BM25 keyword retrieval, FAISS semantic retrieval, Reciprocal Rank Fusion (RRF) to combine BM25 and FAISS results, LLM answer generation, retrieval hit-rate evaluation, LLM-as-judge faithfulness and relevance evaluation, migration from a PyTorch embedding model to a lightweight ONNX-based fastembed pipeline, and production memory optimization."
+    },
+    {
+      "id": "smartrank",
+      "title": "SmartRank - AI Resume Intelligence System",
+      "content": "Technologies: Python, Flask, NLP, TF-IDF, Scikit-learn, HTML/CSS. GitHub: https://github.com/Payalmor2003/SmartResumeRanking. An NLP-powered resume ranking application that evaluates candidate PDFs against job descriptions: PDF extraction using PyPDF2, text preprocessing, TF-IDF vectorization, cosine similarity, matching across 60+ tracked skills, a three-way score breakdown, a full-stack recruiter dashboard, and Render deployment."
+    },
+    {
+      "id": "aanya",
+      "title": "AANYA - LLM-Integrated AI Tutor Web App",
+      "content": "Technologies: React.js, Django REST Framework, MongoDB, Azure. An AI tutoring platform with an LLM-powered backend. Payal's contribution was frontend-only: she built the React frontend, created chat response interfaces, displayed suggestions and personalized feedback, and integrated with the Django REST Framework backend, working with LLM-generated responses. She did not build the backend or the LLM integration itself."
+    }
+  ]
+}

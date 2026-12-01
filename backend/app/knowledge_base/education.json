@@ -1,0 +1,20 @@
+{
+  "category": "education",
+  "items": [
+    {
+      "id": "btech",
+      "title": "B.Tech, Computer Science and Engineering (AI & ML)",
+      "content": "B.Tech in Computer Science and Engineering (AI & ML), Panipat Institute of Engineering & Technology, 2022-2026, Graduated, SGPA 7.9. Relevant coursework: Machine Learning, NLP, Web Development, Software Engineering, DBMS, OOP, Data Structures, SQL, Python."
+    },
+    {
+      "id": "senior_secondary",
+      "title": "Senior Secondary Education",
+      "content": "Senior Secondary: Little Angels Sr. Sec. School, Sonipat, 2022, 89%."
+    },
+    {
+      "id": "languages",
+      "title": "Languages",
+      "content": "Languages known: English, Hindi."
+    }
+  ]
+}

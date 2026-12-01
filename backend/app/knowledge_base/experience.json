@@ -1,0 +1,20 @@
+{
+  "category": "experience",
+  "items": [
+    {
+      "id": "benzeen",
+      "title": "Junior AI Engineer, Benzeen Pvt. Ltd.",
+      "content": "Junior AI Engineer at Benzeen Pvt. Ltd., February 2026-Present, Sonipat. Owns end-to-end AI automation for used auto parts inventory operations using Azure OpenAI, Python, and SQL Server. Deploys scheduled Windows executable workflows. Built a GPT-4o Vision image classification pipeline achieving 97.9% accuracy through careful prompt engineering, image batching, retry logic, and fault isolation. Developed a GPT-Image-2 background removal pipeline. Implemented batching, rate limiting, retry logic, and fault isolation across pipelines. Developed a VIN decoder AI agent for OEM part number lookups integrating NHTSA and DataOne APIs. Built a 63-test regression suite. Developed a React/NestJS monitoring dashboard. Authored R&D reports and knowledge-transfer documentation."
+    },
+    {
+      "id": "exact_it_solutions",
+      "title": "Software Development Intern, Exact IT Solutions",
+      "content": "Software Development Intern at Exact IT Solutions, July 2025-September 2025, Sonipat. Industrial training in C# and core OOP. Hands-on experience with REST-style APIs. Worked with request-response flows and backend/frontend communication."
+    },
+    {
+      "id": "eduai",
+      "title": "Software Development Intern, EduAI",
+      "content": "Software Development Intern at EduAI, January 2025-April 2025, Delhi. Built and maintained the React frontend for the AANYA AI tutoring platform. Integrated the frontend with a Django REST Framework backend. Worked with LLM-generated responses and agentic AI product workflows."
+    }
+  ]
+}

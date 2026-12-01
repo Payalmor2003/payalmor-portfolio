@@ -1,0 +1,40 @@
+{
+  "category": "skills",
+  "items": [
+    {
+      "id": "ai_ml_deep_learning",
+      "title": "AI/ML/Deep Learning",
+      "content": "AI/ML and Deep Learning skills: Machine Learning, Deep Learning, Neural Networks (ANN), Backpropagation, Transformers, Self-Attention, Multi-Head Attention, GPT Architecture, Random Forest, XGBoost, Isolation Forest, Anomaly Detection, SHAP, Feature Engineering, Model Evaluation, NLP, TF-IDF, Cosine Similarity."
+    },
+    {
+      "id": "llm_generative_ai",
+      "title": "LLM & Generative AI",
+      "content": "LLM and Generative AI skills: Azure OpenAI, Azure AI Foundry, GPT-4o Vision & Chat, GPT-Image, RAG, Prompt Engineering, Hybrid Search, BM25, Vector Search, FAISS, LangChain, LangGraph, LLM APIs, Groq."
+    },
+    {
+      "id": "automation_agentic",
+      "title": "Automation & Agentic Workflows",
+      "content": "Automation and agentic workflow skills: n8n, LangGraph, Workflow Automation, API Integrations."
+    },
+    {
+      "id": "programming_languages",
+      "title": "Programming Languages",
+      "content": "Programming languages: Python, SQL, C#, JavaScript, C++."
+    },
+    {
+      "id": "frameworks_libraries",
+      "title": "Frameworks & Libraries",
+      "content": "Frameworks and libraries: PyTorch, Scikit-learn, XGBoost, Pandas, SHAP, FastAPI, Flask, Django REST Framework, NestJS, Prisma, React.js, .NET Fundamentals, ASP.NET Web API (Basic)."
+    },
+    {
+      "id": "databases_infrastructure",
+      "title": "Databases & Infrastructure",
+      "content": "Databases and infrastructure: SQL Server, Table-Valued Parameters, Bulk Operations, MySQL, MongoDB, FAISS, REST APIs, Azure AI Services, Git, GitHub."
+    },
+    {
+      "id": "frontend_foundations",
+      "title": "Frontend & Foundations",
+      "content": "Frontend and foundational skills: HTML, CSS, Bootstrap, JavaScript ES6+, OOP, Data Structures, Clean Architecture, Logical Problem Solving."
+    }
+  ]
+}

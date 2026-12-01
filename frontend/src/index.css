@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  @apply bg-ink-950 text-slate-200 font-sans antialiased;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.12), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.12), transparent 40%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-display tracking-tight;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.35);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0e1a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#2563eb, #8b5cf6);
+  border-radius: 9999px;
+}
+
+/*
+ * Design-system building blocks live in the `components` layer (not
+ * `utilities`) so that Tailwind's own positioning utilities (fixed,
+ * absolute, sticky, etc.) always win when combined on the same element —
+ * e.g. `glass-panel fixed ...` on the chat dialog. Components are injected
+ * before utilities in Tailwind's cascade, regardless of source order.
+ */
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/[0.03] backdrop-blur-xl;
+  }
+
+  .glass-panel {
+    @apply glass rounded-2xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)];
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 30%, transparent 100%);
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-blue via-accent-cyan to-accent-purple bg-clip-text text-transparent;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950;
+  }
+
+  .section-pad {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
+  }
+}
+
+/* Markdown rendering inside chat */
+.markdown-body :where(p) {
+  margin: 0.35rem 0;
+}
+.markdown-body :where(pre) {
+  @apply my-2 overflow-x-auto rounded-lg border border-white/10 bg-black/40 p-3 text-xs;
+}
+.markdown-body :where(code) {
+  @apply rounded bg-white/10 px-1 py-0.5 text-[0.8em];
+}
+.markdown-body :where(pre code) {
+  @apply bg-transparent p-0;
+}
+.markdown-body :where(ul, ol) {
+  @apply ml-4 list-outside list-disc;
+}
+.markdown-body :where(a) {
+  @apply text-accent-cyan underline underline-offset-2;
+}

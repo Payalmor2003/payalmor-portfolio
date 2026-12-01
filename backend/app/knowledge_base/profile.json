@@ -1,0 +1,20 @@
+{
+  "category": "profile",
+  "items": [
+    {
+      "id": "basic_info",
+      "title": "Basic Information",
+      "content": "Name: Payal Mor. Title: AI/ML Engineer | Generative AI | LLM Applications | AI Automation. Email: payalmor20@gmail.com. Phone: +91 8684010222. Location: Delhi NCR. GitHub: https://github.com/Payalmor2003."
+    },
+    {
+      "id": "summary",
+      "title": "Professional Summary",
+      "content": "AI/ML Engineer with hands-on experience designing, deploying, and operating production AI systems using Azure OpenAI, Retrieval-Augmented Generation, and agentic workflows with LangChain, LangGraph, and n8n. Experienced in prompt-engineered, queue-driven pipelines processing real business data with batching, fault isolation, and resilient error handling. Strong foundation in Deep Learning, PyTorch, Transformers, NLP, Machine Learning, hybrid search, REST APIs, FastAPI, and SQL Server."
+    },
+    {
+      "id": "positioning",
+      "title": "Positioning Statement",
+      "content": "An engineer who builds practical AI systems, not just AI demos."
+    }
+  ]
+}

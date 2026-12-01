@@ -1,0 +1,25 @@
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Python / backend
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.egg-info/
+backend/.pytest_cache/
+
+# Runtime data / secrets (never commit)
+backend/.env
+frontend/.env
+backend/data/faiss_index/
+backend/data/contact_messages.jsonl
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
