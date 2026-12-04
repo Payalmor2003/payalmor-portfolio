@@ -53,6 +53,14 @@ class Settings(BaseSettings):
     # Contact form rate limiting
     contact_rate_limit_per_minute: int = 5
 
+    # Contact form email notification (optional - falls back to file-only
+    # storage if not configured). Uses Gmail SMTP with an App Password.
+    smtp_host: str = "smtp.gmail.com"
+    smtp_port: int = 587
+    smtp_username: str | None = None
+    smtp_password: str | None = None
+    contact_notify_email: str | None = None
+
     @field_validator("llm_provider", mode="before")
     @classmethod
     def _normalize_provider(cls, value: str) -> str:
