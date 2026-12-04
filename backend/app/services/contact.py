@@ -1,40 +1,48 @@
 """Contact form persistence: appends validated submissions to a local JSONL
-file, and (if SMTP is configured) emails a notification. The file alone is
+file, and (if Resend is configured) emails a notification. The file alone is
 not reliable on hosts with ephemeral storage (e.g. Render's free tier wipes
 the filesystem on every redeploy/restart), so email is the primary channel
 once configured.
+
+Uses the Resend HTTPS API rather than SMTP because Render's free tier blocks
+outbound SMTP ports (25/587) entirely, which makes Gmail/SMTP delivery
+impossible from that host.
 """
 import json
 import logging
-import smtplib
 from datetime import datetime, timezone
-from email.message import EmailMessage
 from pathlib import Path
+
+import httpx
 
 from app.core import config as config_module
 from app.schemas.chat import ContactRequest
 
 logger = logging.getLogger(__name__)
 
+RESEND_API_URL = "https://api.resend.com/emails"
+# Resend's shared sender address - works without verifying a custom domain.
+RESEND_FROM_ADDRESS = "Portfolio Contact Form <onboarding@resend.dev>"
+
 
 def _send_email_notification(payload: ContactRequest, settings: config_module.Settings) -> None:
-    if not (settings.smtp_username and settings.smtp_password and settings.contact_notify_email):
+    if not (settings.resend_api_key and settings.contact_notify_email):
         return
 
-    message = EmailMessage()
-    message["Subject"] = f"Portfolio contact form: {payload.name}"
-    message["From"] = settings.smtp_username
-    message["To"] = settings.contact_notify_email
-    message["Reply-To"] = payload.email
-    message.set_content(
-        f"Name: {payload.name}\nEmail: {payload.email}\n\nMessage:\n{payload.message}"
-    )
-
     try:
-        with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=10) as server:
-            server.starttls()
-            server.login(settings.smtp_username, settings.smtp_password)
-            server.send_message(message)
+        response = httpx.post(
+            RESEND_API_URL,
+            headers={"Authorization": f"Bearer {settings.resend_api_key}"},
+            json={
+                "from": RESEND_FROM_ADDRESS,
+                "to": [settings.contact_notify_email],
+                "reply_to": payload.email,
+                "subject": f"Portfolio contact form: {payload.name}",
+                "text": f"Name: {payload.name}\nEmail: {payload.email}\n\nMessage:\n{payload.message}",
+            },
+            timeout=10,
+        )
+        response.raise_for_status()
         logger.info("Sent contact notification email for %s", payload.email)
     except Exception:
         # Never let an email failure break the contact form submission -

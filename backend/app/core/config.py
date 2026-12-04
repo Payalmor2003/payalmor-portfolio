@@ -54,11 +54,9 @@ class Settings(BaseSettings):
     contact_rate_limit_per_minute: int = 5
 
     # Contact form email notification (optional - falls back to file-only
-    # storage if not configured). Uses Gmail SMTP with an App Password.
-    smtp_host: str = "smtp.gmail.com"
-    smtp_port: int = 587
-    smtp_username: str | None = None
-    smtp_password: str | None = None
+    # storage if not configured). Uses the Resend HTTPS API rather than SMTP
+    # because Render's free tier blocks outbound SMTP ports (25/587) entirely.
+    resend_api_key: str | None = None
     contact_notify_email: str | None = None
 
     @field_validator("llm_provider", mode="before")
